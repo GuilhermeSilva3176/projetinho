@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dtysu4hh6xtb7"]
+
+[sub_resource type="GDScript" id="GDScript_cadyc"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+    print(\"Hello World\")
+
+"
+
+[node name="Node2D" type="Node2D" unique_id=1357419937]
+script = SubResource("GDScript_cadyc")
