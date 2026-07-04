@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dtysu4hh6xtb7"]
 
+[ext_resource type="Script" uid="uid://c0cicf3giwohr" path="res://scripts/movimentacao.gd" id="1_j2ut6"]
+[ext_resource type="Texture2D" uid="uid://5qw5tnkvv4n1" path="res://imagens/teste.png" id="2_42xuo"]
+
 [sub_resource type="GDScript" id="GDScript_cadyc"]
 script/source = "extends Node2D
 
@@ -10,5 +13,38 @@ func _ready() -> void:
 
 "
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(21, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
 [node name="Node2D" type="Node2D" unique_id=1357419937]
 script = SubResource("GDScript_cadyc")
+
+[node name="personagem" type="Node2D" parent="." unique_id=49783355]
+position = Vector2(594, 514)
+scale = Vector2(2.7599998, 3.2000005)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="personagem" unique_id=715771392]
+script = ExtResource("1_j2ut6")
+
+[node name="Sprite2D" type="Sprite2D" parent="personagem/CharacterBody2D" unique_id=1306304971]
+position = Vector2(0.5, 0)
+scale = Vector2(0.2625, 1)
+texture = ExtResource("2_42xuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personagem/CharacterBody2D" unique_id=417463635]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="Camera2D" type="Camera2D" parent="personagem" unique_id=450834871]
+position = Vector2(-0.36231887, -59.37499)
+
+[node name="chao" type="Node2D" parent="." unique_id=624635953]
+position = Vector2(593, 633)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="chao" unique_id=234730354]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chao/RigidBody2D" unique_id=111873054]
+scale = Vector2(35.480003, 1)
+shape = SubResource("RectangleShape2D_g4v7s")
